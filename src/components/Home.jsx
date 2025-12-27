@@ -3,7 +3,7 @@ import { Link } from "react-router";
 const Home = () => {
     return (
         <div className="relative min-h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden">
-            {/* Hero Background Image */}
+           
             <div
                 className="absolute inset-0 z-0 scale-105 animate-subtle-zoom"
                 style={{
@@ -22,7 +22,7 @@ const Home = () => {
                         Reconnecting you with what matters
                     </div>
 
-                    <h1 className="text-6xl md:text-8xl font-black text-white leading-[1.1] tracking-tight">
+                    <h1 className="text-6xl md:text-8xl font-black text-white  tracking-tight">
                         Lost it? <br />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 to-brand-100">FoundIt.</span>
                     </h1>
@@ -46,13 +46,6 @@ const Home = () => {
                         </Link>
                     </div>
                 </div>
-            </div>
-
-            {/* Decorative Element */}
-            <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
-                <svg className="w-6 h-6 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                </svg>
             </div>
         </div>
     );

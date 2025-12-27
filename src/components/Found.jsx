@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "react-hot-toast";
 
 const Found = () => {
     const navigate = useNavigate();
+    const checkRun = useRef(false);
     const [formData, setFormData] = useState({
         name: "",
         description: "",
@@ -11,8 +12,11 @@ const Found = () => {
     });
 
     useEffect(() => {
+        if (checkRun.current) return;
+
         const isLoggedIn = sessionStorage.getItem("isLoggedIn");
         if (isLoggedIn !== "true") {
+            checkRun.current = true;
             toast.error("Please login to report a found item");
             navigate("/login");
         }
@@ -70,8 +74,7 @@ const Found = () => {
                 className="w-full max-w-lg bg-white p-8 md:p-12 rounded-3xl shadow-2xl border border-brand-100 flex flex-col gap-6 transform transition-all"
             >
                 <div className="text-center space-y-2">
-                    <h2 className="text-4xl font-black text-green-600 tracking-tight">Report Found</h2>
-                    <p className="text-brand-500 font-medium">Helping lost items find their way back home</p>
+                    <h2 className="text-4xl font-black text-green-600">Report Found</h2>
                 </div>
 
                 <div className="space-y-2">
@@ -79,7 +82,7 @@ const Found = () => {
                     <input
                         type="text"
                         name="name"
-                        placeholder="e.g. Blue Wallet"
+                        placeholder="e.g. Watch"
                         className="w-full p-4 bg-brand-50/30 border-2 border-brand-100 rounded-2xl focus:border-green-400 focus:bg-white outline-none transition-all placeholder:text-brand-300"
                         value={formData.name}
                         onChange={handleChange}
@@ -91,7 +94,7 @@ const Found = () => {
                     <label className="text-sm font-bold text-brand-600 ml-1">Description</label>
                     <textarea
                         name="description"
-                        placeholder="Where did you find it? Any specific details..."
+                        placeholder="Describe"
                         rows="4"
                         className="w-full p-4 bg-brand-50/30 border-2 border-brand-100 rounded-2xl focus:border-green-400 focus:bg-white outline-none transition-all resize-none placeholder:text-brand-300"
                         value={formData.description}
@@ -108,7 +111,7 @@ const Found = () => {
                             name="image"
                             accept="image/*"
                             onChange={handleChange}
-                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                            className="absolute inset-0 w-full h-full opacity-0"
                             required
                         />
                         <div className="flex flex-col items-center justify-center gap-2 py-4">

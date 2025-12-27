@@ -42,7 +42,7 @@ const Navbar = () => {
           <Link to="/items" className="hover:text-brand-500 transition-colors">View Items</Link>
           <Link to="/found" className="hover:text-brand-500 transition-colors">Report Found</Link>
           <Link to="/lost" className="hover:text-brand-500 transition-colors">Report Lost</Link>
-          <Link to="/contact" className="hover:text-brand-500 transition-colors">Contact</Link>
+          <Link to="/" className="hover:text-brand-500 transition-colors">Contact</Link>
         </div>
 
         <div className="flex items-center gap-6">
